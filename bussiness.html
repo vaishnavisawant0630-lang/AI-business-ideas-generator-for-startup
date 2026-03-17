@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Business Idea Generator</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+margin:0;
+padding:0;
+text-align:center;
+transition:0.3s;
+}
+
+.dark{
+background:#121212;
+color:white;
+}
+
+header{
+background:#222;
+color:white;
+padding:15px;
+font-size:22px;
+}
+
+.container{
+background:white;
+max-width:520px;
+margin:30px auto;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.15);
+}
+
+.dark .container{
+background:#1e1e1e;
+}
+
+input,select{
+width:90%;
+padding:10px;
+margin:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#28a745;
+color:white;
+border:none;
+padding:10px 15px;
+margin:5px;
+border-radius:5px;
+cursor:pointer;
+font-size:15px;
+}
+
+button:hover{
+background:#1f7d33;
+}
+
+#result{
+margin-top:20px;
+text-align:left;
+background:#fafafa;
+padding:15px;
+border-radius:6px;
+white-space:pre-wrap;
+}
+
+.dark #result{
+background:#2c2c2c;
+}
+
+.loading{
+display:none;
+margin-top:10px;
+font-weight:bold;
+}
+
+.ad{
+margin:20px;
+padding:15px;
+background:#eee;
+border-radius:6px;
+}
+
+footer{
+margin-top:40px;
+background:#222;
+color:white;
+padding:15px;
+font-size:14px;
+}
+
+.tips{
+max-width:600px;
+margin:auto;
+padding:20px;
+}
+
+.toggle{
+position:fixed;
+right:15px;
+top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleMode()">🌙 Dark Mode</button>
+
+<header>
+🚀 AI Startup Business Idea Generator
+</header>
+
+<div class="container">
+
+<h3>Enter Your Details</h3>
+
+<input id="budget" placeholder="Enter Budget (Example ₹50000)">
+
+<input id="skills" placeholder="Enter Skills (Example Cooking, Coding)">
+
+<input id="location" placeholder="Enter Location (Example Mumbai)">
+
+<select id="category">
+<option>Online Business</option>
+<option>Food Business</option>
+<option>Tech Startup</option>
+<option>Local Shop</option>
+<option>Freelancing</option>
+</select>
+
+<button onclick="generateIdeas()">Generate Business Ideas</button>
+<button onclick="clearForm()">Clear</button>
+
+<div class="loading" id="loading">⏳ Generating ideas...</div>
+
+<div id="result"></div>
+
+<button onclick="downloadPlan()">Download Plan</button>
+<button onclick="copyResult()">Copy</button>
+<button onclick="shareIdea()">Share</button>
+<button onclick="saveIdea()">Save Idea</button>
+<button onclick="premium()">Premium Plan</button>
+
+</div>
+
+<div class="ad">
+📢 Advertisement Space (Google AdSense)
+</div>
+
+<div class="tips">
+
+<h2>Startup Tips</h2>
+
+<p>✔ Start with small investment</p>
+<p>✔ Validate your idea before investing</p>
+<p>✔ Focus on marketing and customers</p>
+<p>✔ Build online presence</p>
+
+</div>
+
+<footer>
+© 2026 AI Business Idea Generator
+</footer>
+
+<script>
+
+function generateIdeas(){
+
+let budget=document.getElementById("budget").value
+let skills=document.getElementById("skills").value
+let location=document.getElementById("location").value
+let category=document.getElementById("category").value
+
+document.getElementById("loading").style.display="block"
+
+setTimeout(function(){
+
+let profit=Math.floor(budget*0.6)
+
+let result="💡 Startup Ideas Based On Your Inputs\n\n"
+
+result+="Budget: "+budget+"\n"
+result+="Skills: "+skills+"\n"
+result+="Location: "+location+"\n"
+result+="Category: "+category+"\n\n"
+
+result+="1️⃣ "+category+" Idea\n"
+result+="Estimated Profit: ₹"+profit+"/month\n"
+result+="Market Demand: High\n\n"
+
+result+="2️⃣ Freelance Service Business\n"
+result+="Estimated Profit: ₹"+(profit+15000)+"/month\n"
+result+="Market Demand: Medium\n\n"
+
+result+="3️⃣ Online Digital Service\n"
+result+="Estimated Profit: ₹"+(profit+30000)+"/month\n"
+result+="Market Demand: High\n"
+
+document.getElementById("result").innerText=result
+
+document.getElementById("loading").style.display="none"
+
+},1200)
+
+}
+
+function downloadPlan(){
+
+let text=document.getElementById("result").innerText
+
+let blob=new Blob([text],{type:"text/plain"})
+
+let link=document.createElement("a")
+
+link.download="business_plan.txt"
+
+link.href=window.URL.createObjectURL(blob)
+
+link.click()
+
+}
+
+function copyResult(){
+
+let text=document.getElementById("result").innerText
+
+navigator.clipboard.writeText(text)
+
+alert("Result copied!")
+
+}
+
+function shareIdea(){
+
+let text=document.getElementById("result").innerText
+
+if(navigator.share){
+navigator.share({
+title:"Startup Idea",
+text:text
+})
+}else{
+alert("Sharing not supported on this browser")
+}
+
+}
+
+function saveIdea(){
+
+let text=document.getElementById("result").innerText
+
+localStorage.setItem("savedIdea",text)
+
+alert("Idea saved in browser!")
+
+}
+
+function clearForm(){
+
+document.getElementById("budget").value=""
+document.getElementById("skills").value=""
+document.getElementById("location").value=""
+document.getElementById("result").innerText=""
+
+}
+
+function premium(){
+
+alert("Premium AI Business Plan Coming Soon 🚀")
+
+}
+
+function toggleMode(){
+
+document.body.classList.toggle("dark")
+
+}
+
+</script>
+
+</body>
+</html>
